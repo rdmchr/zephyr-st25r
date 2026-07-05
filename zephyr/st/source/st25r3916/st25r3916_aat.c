@@ -45,6 +45,14 @@
 #include "rfal_platform.h"
 #include "rfal_chip.h"
 
+/*
+ * Implement a abs() macro fallback as the minimal libc version
+ * used by zephyr does not include it by default.
+ */
+#ifndef abs
+#define abs(x) ((x) < 0 ? -(x) : (x))
+#endif
+
 
 /*
 ******************************************************************************
